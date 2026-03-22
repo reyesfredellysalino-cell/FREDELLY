@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby Princess Busmente ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* LOGIN */
+#login{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+
+#login input{
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  margin:10px;
+  text-align:center;
+  width:220px;
+}
+
+#login button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* NOTIFICATION */
+#notification{
+  position:fixed;
+  top:-100px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  color:black;
+  padding:15px 25px;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  transition:top 0.8s;
+  z-index:1000;
+}
+
+/* MAIN APP */
+#app{
+  display:none;
+}
+
+header{
+  padding:40px 20px;
+}
+
+.container{
+  max-width:800px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:25px;
+  margin:20px 0;
+}
+
+button{
+  padding:12px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear forwards;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* LETTER */
+#letter{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.letterBox{
+  background:white;
+  color:black;
+  padding:30px;
+  border-radius:20px;
+  max-width:500px;
+}
+
+.closeBtn{
+  margin-top:20px;
+  background:#ff4d6d;
+  color:white;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="notification">
+💌 New message from you:  
+“I miss you baby girl ko, happy 9th monthsary❤️”
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>For Princess Busmente ❤️</h1>
+  <p>This page is only for you baby.</p>
+  <input type="password" id="password" placeholder="Enter our secret">
+  <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+<header>
+  <h1>Hi choleighh ko❤️</h1>
+  <p>You mean everything to me.</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+  <h2>⏳ Time Together</h2>
+  <div class="timer" id="timer"></div>
+  <p>Since June 27 ❤️</p>
+</div>
+
+<div class="card">
+  <h2>💖 Reasons I Love You</h2>
+  <p id="reason">Click the button</p>
+  <button onclick="showReason()">Show Reason</button>
+</div>
+
+<div class="card">
+  <h2>💌 My Heart</h2>
+  <button onclick="openLetter()">Open My Heart</button>
+</div>
+
+<div class="card">
+  <h2>💍 Forever</h2>
+  <p>Will you stay with me forever baby ko?</p>
+  <button onclick="forever()">Click Me</button>
+</div>
+
+</div>
+</div>
+
+<!-- LETTER -->
+<div id="letter">
+<div class="letterBox">
+  <h2>To My Love, Princess Busmente ❤️</h2>
+  <p>
+  HAPPY MONTHSARY BABYY!!!
+  Even though malayo tayo sa isa't isa, you are always in my heart babyy.
+  Every day I miss you, but every day I love you more.
+  <br><br>
+  Distance may separate us for now,
+  but one day I will finally hold your hand, hug you and kiss you. CAN'T WAIT HEHE
+  <br><br>
+  Until that day comes remember this:
+  <br><br>
+  You are loved.  
+  You are special.  
+  You are my Princess.
+  </p>
+  <button class="closeBtn" onclick="closeLetter()">Close</button>
+</div>
+</div>
+
+<script>
+function checkPassword(){
+  let pass = document.getElementById("password").value;
+  if(pass === "0627"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+    showNotification();
+    updateTimer();
+  } else {
+    alert("Wrong password ❤️");
+  }
+}
+
+function showNotification(){
+  let n=document.getElementById("notification");
+  setTimeout(()=>{n.style.top="20px";},500);
+  setTimeout(()=>{n.style.top="-100px";},4000);
+}
+
+/* TIME TOGETHER */
+const startDate = new Date("2025-06-27T00:00:00");
+function updateTimer(){
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor(diff/(1000*60*60))%24;
+  const minutes = Math.floor(diff/(1000*60))%60;
+  const seconds = Math.floor(diff/1000)%60;
+
+  document.getElementById("timer").innerHTML =
+    days+" days "+hours+" hrs "+minutes+" min "+seconds+" sec";
+}
+
+setInterval(updateTimer,1000);
+
+/* REASONS */
+const reasons = [
+  "Lagi mo pinapasaya araw ko.",
+  "You are my peace baby.",
+  "You make my life brighter.",
+  "Even though may distance between us you always make me feel loved.",
+  "You are my favorite person.",
+  "I love your laugh",
+  "You make me feel safe",
+  "I love your voice",
+  "You are my sunshine",
+  "You are my inspiration",
+  "I love how you care",
+  "You are my heart",
+  "You make me stronger",
+  "I love your kisses sa chat whahahah",
+  "You are my joy",
+  "I love your kindness",
+  "You make me tawa",
+  "You are my everything",
+  "You are my love",
+  "I love how you compliment babbyy",
+  "I love your eyes",
+  "You are my reason to smile",
+  "You're gorjasss",
+  "I love our talks",
+  "You are perfect to me",
+  "You make me happy",
+  "I love your heart",
+  "You are my favorite person to text",
+  "You make me proud",
+  "I love your patience",
+  "I love your courage",
+  "You are my best friend",
+  "You are my life",
+  "I love how you trust me",
+  "You are my world",
+  "I love your humor",
+  "You inspire me always",
+  "You are my comfort",
+  "I love your kakulitan minsan hasjajshja",
+  "You are amazing",
+  "I love our dreams that we dream together(our dreams nga eh)",
+  "You are my forever",
+  "You are adorable",
+  "I love your energy",
+  "You make me blush",
+  "I love YOUUU",
+  "You are my hero",
+  "You make life magical",
+  "I love your style",
+  "You are my motivation",
+  "You make me smile every day",
+  "I love your heart so much",
+  "You are my angel",
+  "I love your voice so much",
+  "You are my partner in sa kalokohanHAHAHH",
+  "I love your support",
+  "You make me proud of us",
+  "You are my safe place",
+  "I love our memories sa screen, i hope sa reality na din",
+  "You make life brighter",
+  "I love your dreams",
+  "You are my joy",
+  "I love your passion",
+  "You are my world",
+  "I love your warmth",
+  "You make me happy",
+  "I love your smile so much",
+  "You are my favorite person to be with",
+  "I love your love",
+  "You are my inspiration",
+  "I love your mind",
+  "You are my star",
+  "I love your personality",
+  "You are my universe",
+  "I love your soul",
+  "You make me complete",
+  "I love your beauty",
+  "You are my queen",
+  "I love your heartbeats",
+  "You are my joy forever",
+  "I love our connection",
+  "You are my treasure",
+  "I love your honesty",
+  "You are my everything",
+  "I love our journey",
+  "You are my delight",
+  "I love your courage",
+  "You are my blessing",
+  "I love your smile today",
+  "You are my love forever",
+  "I love your uniqueness",
+  "You are my happiness",
+  "I love our story",
+  "You are my reason to live",
+  "I love YOU ALWAYS",
+  "You are my forever ❤️"
+];
+
+function showReason(){
+  let random = Math.floor(Math.random()*reasons.length);
+  document.getElementById("reason").innerText = reasons[random];
+}
+
+function openLetter(){ document.getElementById("letter").style.display="flex"; }
+function closeLetter(){ document.getElementById("letter").style.display="none"; }
+function forever(){ alert("❤️ Always and Forever ❤️"); }
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"%";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,350);
+</script>
+
+</body>
+</html>
